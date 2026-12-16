@@ -13,13 +13,20 @@ mqtt_from_supervisor() {
         ""|null|core-mosquitto) ;;
         *) return 0 ;;
     esac
-    if [ -z "$SUPERVISOR_TOKEN" ]; then
+    # s6-overlay (/init) does not pass the container environment to run.sh,
+    # it keeps it in /run/s6/container_environment instead.
+    local token="${SUPERVISOR_TOKEN:-}"
+    if [ -z "$token" ] && [ -r /run/s6/container_environment/SUPERVISOR_TOKEN ]; then
+        token=$(cat /run/s6/container_environment/SUPERVISOR_TOKEN)
+    fi
+    if [ -z "$token" ]; then
+        echo "MQTT: no login set and no Supervisor token to ask Home Assistant for one"
         return 0
     fi
 
     local response
     response=$(curl -s --max-time 5 \
-        -H "Authorization: Bearer ${SUPERVISOR_TOKEN}" \
+        -H "Authorization: Bearer ${token}" \
         http://supervisor/services/mqtt 2>/dev/null) || response=""
 
     if [ "$(echo "$response" | jq -r '.result // empty' 2>/dev/null)" != "ok" ]; then
