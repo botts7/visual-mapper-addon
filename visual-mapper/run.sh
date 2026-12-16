@@ -41,6 +41,10 @@ else
     export ML_TRAINING_MODE="disabled"
 fi
 
+# No MQTT login set: use the one Home Assistant provides (Mosquitto app)
+source /mqtt-service.sh
+mqtt_from_supervisor
+
 # IMPORTANT: Use persistent storage directory (survives add-on updates/rebuilds)
 # /config is mapped from Home Assistant and persists across container rebuilds
 export DATA_DIR="/config/visual_mapper"
