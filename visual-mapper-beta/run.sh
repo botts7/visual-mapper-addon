@@ -52,6 +52,10 @@ else
     export ML_TRAINING_MODE="disabled"
 fi
 
+# No MQTT login set: use the one Home Assistant provides (Mosquitto app)
+source /mqtt-service.sh
+mqtt_from_supervisor
+
 # Use /data for addon storage - this gets deleted when addon is uninstalled
 # with "permanently delete data" option checked
 export DATA_DIR="/data"

@@ -52,6 +52,7 @@ COPY .build-version /app/
 
 # Copy run script to root
 COPY run.sh /run.sh
+COPY mqtt-service.sh /mqtt-service.sh
 RUN chmod a+x /run.sh
 
 # Expose port (8082 for beta to avoid conflict with stable on 8080)

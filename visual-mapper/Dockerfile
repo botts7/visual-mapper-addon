@@ -52,6 +52,7 @@ COPY .build-version /app/
 
 # Copy run script to root
 COPY run.sh /run.sh
+COPY mqtt-service.sh /mqtt-service.sh
 RUN chmod a+x /run.sh
 
 # Expose port
